@@ -25,7 +25,7 @@
 
 > ⚠️ This repository documents a **controlled, authorised, educational engagement**. All screenshots have redacted or blurred confidential data (passwords, patient identities, financial figures). No technique shown here should be used against any system without explicit written permission from its owner.
 
-![Report cover page](./WK-04/nw_report.png)
+![Report cover page](<img width="1381" height="1139" alt="Penetration Testing Report Cover" src="https://github.com/user-attachments/assets/6fa29cc3-c36a-410f-8e37-2deaefbaf6d2" />
 
 ---
 
@@ -44,7 +44,8 @@ Identify exploitable vulnerabilities in the hospital's public-facing web infrast
 
 ## 🧰 Tools Used
 
-![Tools used](./WK-04/Tools.png)
+![Tools used](<img width="872" height="467" alt="Tools" src="https://github.com/user-attachments/assets/da87b88d-375b-498f-8b5d-6e34833e800e" />
+
 
 | Tool | Purpose |
 |---|---|
@@ -73,7 +74,8 @@ Identify exploitable vulnerabilities in the hospital's public-facing web infrast
 
 Submitting a single apostrophe in the Patient Portal username field returned a raw MySQL syntax error — confirming unsanitised input was being concatenated directly into the login query.
 
-![Burp Suite capturing the login request/response](./WK-04/burpsuite.png)
+![Burp Suite capturing the login request/response](<img width="933" height="897" alt="burpsuite" src="https://github.com/user-attachments/assets/2d4c19ad-ea38-43b2-af94-aa678e45e6fc" />
+
 
 After iterating through several payload variants (boolean tautologies, inline comments, quote-balancing), authentication was bypassed entirely using:
 
@@ -90,7 +92,9 @@ SELECT * FROM users WHERE username = 'admin' --  ' AND password = ''
 
 Once inside, the portal exposed three password-protected lab report PDFs:
 
-![Patient portal showing 3 encrypted lab reports](./WK-04/Patient_reports.png)
+![Patient portal showing 3 encrypted lab reports](<img width="946" height="649" alt="Patient_reports" src="https://github.com/user-attachments/assets/633bcaed-69aa-4bf5-bb46-4751b9145163" />
+![Uploading Patient_reports.png…]()
+
 
 ---
 
@@ -99,9 +103,9 @@ Once inside, the portal exposed three password-protected lab report PDFs:
 
 All three PDFs used standard 128-bit PDF encryption, but each was protected with a weak, dictionary-crackable password. Hashes were extracted via `pdf2john` and cracked using John the Ripper / Johnny and a supplementary cracking tool, using `rockyou.txt` as the dictionary source.
 
-![PDF password successfully cracked](./WK-04/psswd_cracked.png)
+![PDF password successfully cracked](<img width="1090" height="645" alt="psswd_cracked" src="https://github.com/user-attachments/assets/cb9bc5d4-53c4-47a9-a0e3-ac37f6209495" />
 
-![M2 findings table from report](./WK-04/key_findings.png)
+![M2 findings table from report]<img width="857" height="347" alt="key_findings" src="https://github.com/user-attachments/assets/1ea01403-f6fb-4da6-b055-84eaa07af55b" />
 
 No two files shared a password, and no rate-limiting was encountered — confirming the control exists on paper but offers negligible real-world protection.
 
@@ -130,7 +134,8 @@ The dump contained complete `staff` (names, job titles, salaries, national IDs) 
 
 ## 📊 Risk Rating Summary
 
-![Risk ratings](./WK-04/risk_ratings.png)
+![Risk ratings](<img width="852" height="537" alt="risk_ratings" src="https://github.com/user-attachments/assets/91add949-970f-4df7-af42-aa50abcbe7c4" />
+
 
 | # | Finding | Risk |
 |---|---|---|
@@ -150,8 +155,6 @@ The dump contained complete `staff` (names, job titles, salaries, national IDs) 
 - Remove `/old/`, disable directory listing site-wide, and store backups outside the public web root.
 
 Full details, proof-of-exploitation, and the complete remediation plan are in the final report:
-
-📄 **[Mediroza_Pentest_Report_WK04.pdf](./WK-04/Mediroza_Pentest_Report_WK04.pdf)**
 
 ---
 
